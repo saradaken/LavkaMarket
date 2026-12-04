@@ -1,14 +1,84 @@
 {
- "version": "0.5.8",
+ "version": "0.5.9",
  "files": [
   {
    "path": "LavkaMarket.lua",
-   "size": 381700,
-   "adler": 638694219,
+   "size": 968272,
+   "adler": 1061780372,
    "url": "https://raw.githubusercontent.com/saradaken/LavkaMarket/main/dist/LavkaMarket.lua"
   }
  ],
  "notes": [
+  {
+   "v": "0.5.9",
+   "date": "2026-12-04",
+   "th": [
+    "หน้าตั้งค่าดีไซน์ใหม่: หมวดอยู่ซ้ายพร้อมช่องค้นหา แถวตั้งค่าอยู่ขวา ใช้ได้ทั้ง PC และมือถือ",
+    "ปุ่ม \"ไปที่ร้าน\" ที่แถวร้านขายและรับซื้อ: กดแล้วให้เกมตั้งจุดไปแผงนั้นด้วยคำสั่ง /findilavka ของเกม (ทำงานเมื่อกดเอง)",
+    "ส่งเลขแผงพร้อมชื่อร้านขึ้นกองกลางเมื่อเปิดแชร์ เพื่อให้กด \"ไปที่ร้าน\" ได้ (เลขแผงตัวเองอ่านจากเมนูแผง เลขร้านอื่นอ่านจากป้ายเหนือแผงที่เห็น) ไม่ส่งตำแหน่งหรือพิกัด",
+    "แผงตัวเอง: ตั้งของ ถอดของ และมีคนซื้อ อัปเดตตลาดทันทีโดยยืนยันด้วยข้อความของเกม (เช็กสี) จำนวนไม่หายเป็น 1 แม้ชื่อมีวงเล็บหรือหลายอย่างราคาเท่ากัน",
+    "แผงปิด ถูกลบ หมดเช่า ตัวละครหลุด หรือเปิดเกมใหม่: ร้านตัวเองถูกล้างจากตลาดทันที ตั้งแผงใหม่แล้วไม่เอาของเก่ามารวม (แบบ ArzMarket) ส่วนโหลดสคริปต์ซ้ำในเกมเดิมไม่ล้างร้าน",
+    "ตัวละครหลุด: ตลาดไม่แสดงราคาและร้านเก่าจนกว่าจะกลับเข้าเกมและดึงข้อมูลใหม่สำเร็จ ระหว่างหลุดไม่ดึงตลาดมาทับด้วยข้อมูลว่าง",
+    "ส่งร้านตัวเองขึ้นตลาดใน ~4 วินาทีหลังเปลี่ยน ส่งซ้ำทุก ~90 วินาทีขณะเปิดร้าน และลองใหม่ภายใน ~22 วินาทีถ้าโดนจำกัดความถี่ (เช่น ใช้รหัสเดียวหลายเครื่อง)",
+    "ร้านที่เจ้าของแจ้งปิดหรือขายหมดแล้ว จะถูกซ่อนจากสำเนาที่เครื่องคนซื้อจดไว้เองด้วย (เดิมค้างในตลาดของคนที่เปิดดูแผงก่อนซื้อชิ้นสุดท้ายได้ถึง 24 ชั่วโมง)",
+    "แก้ป้ายชื่อเซิร์ฟเวอร์ที่ขึ้นชื่ออีเวนต์ (เช่น \"XPayday!\"): ถ้าชื่อในเกมไม่ใช่เซิร์ฟที่รู้จัก จะใช้ชื่อจากกุญแจเซิร์ฟแทน ข้อมูลร้านไม่ได้ผิดเซิร์ฟ",
+    "แก้หน้าแรก \"เพิ่งเห็นล่าสุด\" และการเรียงใหม่สุด: ใช้เวลาอัปเดตล่าสุดของร้านที่ขายไอเทมนั้น ไม่ใช่เวลาของร้านที่ราคาถูกสุด ของที่เพิ่งตั้งขายจึงขึ้นต้นรายการ",
+    "มือถือ: หน้ารายละเอียดไอเทม แถบสรุป \"ราคาขายถูกสุด / ราคารับซื้อสูงสุด\" ใต้กราฟไม่โดนการ์ดร้านขายทับครึ่งบรรทัดอีก",
+    "สถิติซื้อขาย: ส่งสถิติของแผงตัวเอง (ชื่อของ ราคาต่อชิ้น จำนวน ขาย/รับซื้อ) ขึ้นกองกลางเมื่อเปิดแชร์ ไม่มีชื่อผู้เล่น ร้านที่ว่างแล้วถูกล้างออกจากตลาดกลาง",
+    "กันสคริปต์ซ้ำ: ถ้ามี LavkaMarket สองไฟล์ในโฟลเดอร์ moonloader รุ่นใหม่กว่าจะทำงานต่อและปิดตัวเก่าให้เอง พร้อมแจ้งในแชทให้ลบไฟล์ที่ซ้ำ",
+    "ซ่อนร้านที่เจ้าของออกจากเกม โดยเทียบกับรายชื่อผู้เล่นออนไลน์ในเครื่อง ร้านจะกลับมาเมื่อมีข้อมูลใหม่หลังเจ้าของกลับ ไม่ส่งรายชื่อผู้เล่นขึ้นกองกลาง",
+    "ทำงานร่วมกับแพตช์แปลแชทไทย: อ่านข้อความต้นฉบับของเกมก่อนถูกแปล และจัดลำดับการโหลดให้ ข้อความเกี่ยวกับแผงจึงไม่ตกหล่น",
+    "คำสั่ง /lm clear ล้างร้านของตัวเองออกจากตลาดทันที ลงของใหม่แล้วร้านจะกลับมา",
+    "เซิร์ฟเวอร์รวมข้อมูลร้านจากเจ้าของกับคนที่เปิดดู: จำนวนที่เจ้าของพิมพ์ไม่ถูกทับถ้ารายการตรงกัน ถ้าร้านเปลี่ยนไปใช้ฉบับที่ใหม่กว่า",
+    "กระดิ่งแจ้งเตือน: ประกาศจากทีมงาน (พบปัญหา / กำลังแก้ไข / แก้ไขแล้ว / อัปเดต) และแจ้งเมื่อมีเวอร์ชันใหม่ แยกแท็บ อ่านทั้งหมดได้ มีประวัติเวอร์ชัน ประกาศแสดงการ์ด ไอคอน ลิงก์ รูป และ GIF ได้",
+    "รุ่น static (ไฟล์เดียว) ได้รับประกาศในกระดิ่งจากเซิร์ฟเวอร์เราด้วย โดยไม่โหลดหรือติดตั้งอะไรให้ ลิงก์ในประกาศจะถามยืนยันก่อนเปิดเบราว์เซอร์ทุกครั้ง",
+    "หมวดใหม่ \"ติดดาว\": กดดาวที่ไอเทมเพื่อเก็บไว้ดูเร็ว ๆ ; แถวร้านที่ข้อมูลเก่าเกิน 30 นาทีแสดงสีจางลง"
+   ],
+   "ru": [
+    "Новый дизайн настроек: категории и поиск слева, строки настроек справа; работает на ПК и телефоне",
+    "Кнопка «К лавке» в строках продавцов и скупщиков: просит игру поставить точку на лавку командой /findilavka (только по вашему нажатию)",
+    "Номер лавки вместе с названием отправляется в общий пул (если включён обмен), чтобы работала кнопка «К лавке»: свой из меню лавки, чужие по табличкам над лавками; координаты не отправляются",
+    "Своя лавка: выставление, снятие и покупки сразу обновляют рынок по подтверждению игры (проверка цвета); количество не сбрасывается в 1 при скобках в названии или одинаковой цене",
+    "Лавка закрыта, удалена, аренда истекла, обрыв связи или новый запуск игры: своя лавка сразу убирается с рынка, старые товары не смешиваются с новыми; перезагрузка скрипта лавку не очищает",
+    "При обрыве соединения старые цены и лавки не показываются, пока вы не вернётесь в игру и данные не обновятся; во время обрыва рынок не подменяется пустым списком",
+    "Своя лавка уходит на рынок через ~4 секунды после изменения, пересылается каждые ~90 секунд, а при ограничении частоты (например, один код на нескольких устройствах) повторяется через ~22 секунды",
+    "Лавка, закрытая владельцем или распроданная, теперь скрывается и из локальной копии у покупателя (раньше она висела на рынке у открывавшего лавку до 24 часов)",
+    "Исправлена метка сервера с названием события (например «XPayday!»): если имя из игры неизвестно, берётся имя по ключу сервера; данные лавок не страдали",
+    "Исправлены «Недавно замеченные» и сортировка «новые»: берётся время самого свежего обновления лавки с товаром, а не лавки с минимальной ценой; новые товары теперь сверху",
+    "Мобильная версия: на странице товара строка «мин. цена продажи / макс. цена скупки» под графиком больше не перекрывается карточкой продавцов",
+    "Статистика сделок: отправка статистики своей лавки (товар, цена за шт., количество, продажа/скупка) в общий пул при включённом обмене; без имён игроков; пустая лавка убирается с общего рынка",
+    "Защита от дублей: если в папке moonloader две копии LavkaMarket, работает более новая, старая отключается сама, а в чате предложат удалить лишний файл",
+    "Скрываем лавки, чьи владельцы вышли из игры: сверка с локальным списком онлайна; лавка возвращается после новых данных. Список игроков никуда не отправляется",
+    "Совместимость с патчем перевода чата на тайский: читаем исходное сообщение игры до перевода и следим за порядком загрузки, чтобы сообщения о лавке не терялись",
+    "Команда /lm clear сразу убирает вашу лавку с рынка; после выставления нового товара лавка вернётся",
+    "Сервер объединяет данные владельца и просмотревших: введённое владельцем количество не затирается, если список совпадает; если лавка изменилась, берётся более свежая версия",
+    "Колокольчик уведомлений: объявления команды (проблема / исправляем / исправлено / обновление) и новая версия; вкладки, «Прочитать все», история версий; в объявлениях карточки, ссылки, картинки и GIF",
+    "Версия static (один файл) тоже получает объявления в колокольчике с нашего сервера, ничего не скачивая и не устанавливая; ссылки в объявлениях всегда спрашивают подтверждение перед открытием браузера",
+    "Новая категория «Избранное»: отметьте предмет звёздочкой; строки лавок с данными старше 30 минут бледнеют"
+   ],
+   "en": [
+    "New settings design: categories and search on the left, setting rows on the right; works on PC and mobile",
+    "\"Go to shop\" button on seller and buyer rows: asks the game to set a point to that stall with its own /findilavka command (only when you press it)",
+    "The stall number is sent with the shop name to the shared pool (when sharing is on) so \"Go to shop\" works: your own from the stall menu, others from the signs above stalls; no coordinates are sent",
+    "Own stall: listing, removing and sales update the market at once, confirmed by the game's messages (colour checked); quantities no longer drop to 1 for names with brackets or equal prices",
+    "Stall closed, removed, rental ended, disconnect or a fresh game start: your stall is cleared from the market and old goods never mix with new ones; reloading the script keeps your stall",
+    "When your character disconnects, old prices and stalls are hidden until you are back in game and a fresh pull succeeds; while disconnected the market is not replaced by an empty list",
+    "Your stall reaches the market ~4 seconds after a change, is re-sent about every 90 seconds while open, and retries in ~22 seconds if rate-limited (e.g. one code on several devices)",
+    "A stall closed by its owner or sold out is now also hidden from the buyer's locally saved copy (before, it could stay on the market of whoever opened the stall for up to 24 hours)",
+    "Fixed the server chip showing an event name (e.g. \"XPayday!\"): if the in-game name is not a known server, the name from the server key is used; stall data was never mixed up",
+    "Fixed \"Recently seen\" and the \"newest\" sort: they use the latest update time of any stall selling the item, not the cheapest stall's, so freshly listed goods show first",
+    "Mobile: on the item page, the \"lowest sell / highest buy price\" line under the chart is no longer half-covered by the sellers card",
+    "Trade statistics: your own stall's trades (item, unit price, count, sold/bought) are sent to the pool when sharing is on; no player names; an emptied stall is cleared from the shared market",
+    "Duplicate-copy guard: with two LavkaMarket files in moonloader, the newer one keeps running and the older is switched off, with a chat note to delete the extra file",
+    "Stalls whose owner left the game are hidden by comparing with the local online list; a stall returns once newer data arrives. The player list is never uploaded",
+    "Works with the Thai chat translation patch: reads the game's original message before translation and orders script loading so stall messages are not missed",
+    "The /lm clear command removes your own stall from the market at once; it returns when you list new goods",
+    "The server merges owner and viewer data: quantities typed by the owner are kept when the list matches; if the stall changed, the newer version wins",
+    "Notification bell: team announcements (issue / fixing / fixed / update) and new-version alerts; tabs, Mark all read, version history, and tapping outside the window twice closes it",
+    "The static (single-file) version also gets bell announcements from our server without downloading or installing anything; links in announcements ask to confirm before opening your browser",
+    "New \"Starred\" category: star an item to keep it handy; stall rows with data older than 30 minutes are dimmed"
+   ]
+  },
   {
    "v": "0.5.8",
    "date": "2026-11-24",
@@ -204,19 +274,6 @@
    ],
    "en": [
     "The update window now shows only changes newer than your version — no more long list"
-   ]
-  },
-  {
-   "v": "0.4.7",
-   "date": "2026-11-20",
-   "th": [
-    "เปิดเมนู ☰ แล้วเช็กเวอร์ชันใหม่ให้สด ๆ ทันที ไม่ต้องรอรอบ 30 นาทีหรือรีโหลดสคริปต์อีกต่อไป"
-   ],
-   "ru": [
-    "При открытии меню ☰ сразу проверяется новая версия — больше не нужно ждать 30 минут или перезагружать скрипт"
-   ],
-   "en": [
-    "Opening the ☰ menu now checks for a new version instantly — no more waiting 30 minutes or reloading the script"
    ]
   }
  ]
