@@ -14,7 +14,7 @@
 
 script_name('LavkaMarket')
 script_author('LavkaMarket')
-script_version('0.5.10')
+script_version('0.5.11')
 
 local okEffil, effil = pcall(require, 'effil')
 local okFFI, ffi     = pcall(require, 'ffi')
@@ -138,7 +138,7 @@ end
 
 -- แจกไฟล์เดียว: ตัว release ฝังไฟล์หน้าเว็บไว้ในสคริปต์ (publish.py เติมแทนบรรทัด EMBED ข้างล่าง)
 -- เปิดครั้งแรก/เปลี่ยนรุ่น -> เขียนออกไปที่ LavkaMarket\web\ ; ตัวพัฒนา (EMBED = nil) ข้ามไป ใช้ไฟล์ที่มีอยู่
-local EMBED = { stamp = "0.5.10-c8ebc0b3", files = {
+local EMBED = { stamp = "0.5.11-c8ebc0b3", files = {
   ["app.js"] = [=[
 /* LavkaMarket CEF UI  (window.LVM)
    หน้าเว็บที่ฝังเข้า CEF ของเกม: หน้าล็อกอิน Discord + หน้าราคา
@@ -4628,6 +4628,7 @@ end
 -- ไม่มีข้อความภายใน 8 วิ / เกมแจ้งข้อผิดพลาด = ไม่เพิ่ม + log (ข้อความปฏิเสธจริงยังไม่รู้ จึงไม่เดา) ; ราคาไม่อยู่ในข้อความ ใช้ราคาจาก dialog ที่พิมพ์
 function LVM_ownBuyPend(name, id, pr, n)
     LVMQ = LVMQ or {}; LVMQ.ownPB = LVMQ.ownPB or {}
+    for i = #LVMQ.ownPB, 1, -1 do if LVMQ.ownPB[i].name == name then table.remove(LVMQ.ownPB, i) end end -- 0.5.11: ออเดอร์ใหม่ชื่อเดียวกันแทนตัวเก่า (กันจับคู่ราคาของรอบที่เกมปฏิเสธ หลักฐาน 4 ธ.ค. 22:30)
     LVMQ.ownPB[#LVMQ.ownPB + 1] = { name = name, id = id, pr = pr, n = n, t = os.clock() }
 end
 function LVM_ownBuyMsg(color, u)   -- คืน true = ข้อความนี้เป็นของการสคุป (จัดการแล้ว)
@@ -4824,7 +4825,8 @@ function LVM_ownConfirmMsg(color, text)
     -- เกมปฏิเสธการตั้งของ (ข้อความที่รู้จักเท่านั้น ไม่ใช่ทุก [Ошибка]) -> ทิ้งรายการที่รออยู่ ไม่ต้องย้อนอะไร เพราะยังไม่ได้เพิ่มเข้าร้าน
     local rejected = false
     for _, ph in ipairs({ 'Минимальная стоимость', 'Максимальная стоимость', 'У вас недостаточно', 'Вы слишком далеко от вашей лавки',
-            'Вы должны находиться в Гетто', 'Данные товары запрещено продавать не в Центре Гетто', 'Разрешено только в интерьере рынка SIM' }) do
+            'Вы должны находиться в Гетто', 'Данные товары запрещено продавать не в Центре Гетто', 'Разрешено только в интерьере рынка SIM',
+            'Вы не можете добавить на скупку товар на общую сумму' }) do   -- เงินสดไม่พอ (พิสูจน์ 4 ธ.ค. 22:30, สี 0xFF6347FF)
         if u:find(ph, 1, true) then rejected = true; break end
     end
     if rejected and LVM_ownBuyRej then pcall(LVM_ownBuyRej, u) end

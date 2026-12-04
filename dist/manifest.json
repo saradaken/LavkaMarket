@@ -1,14 +1,27 @@
 {
- "version": "0.5.10",
+ "version": "0.5.11",
  "files": [
   {
    "path": "LavkaMarket.lua",
-   "size": 971818,
-   "adler": 1071673725,
+   "size": 972379,
+   "adler": 1442688725,
    "url": "https://raw.githubusercontent.com/saradaken/LavkaMarket/main/dist/LavkaMarket.lua"
   }
  ],
  "notes": [
+  {
+   "v": "0.5.11",
+   "date": "2026-12-04",
+   "th": [
+    "แผงตัวเอง: ออเดอร์รับซื้อที่ตั้งในเกม (จำนวน + ราคาต่อชิ้น) ขึ้นตลาดหลังเกมยืนยัน ; ถ้าเกมปฏิเสธ (เงินสดไม่พอ) แล้วตั้งใหม่ จะบันทึกราคาของครั้งที่สำเร็จ ไม่ใช่ราคาของครั้งที่ถูกปฏิเสธ"
+   ],
+   "ru": [
+    "Своя лавка: скупка из игры (количество + цена за штуку) попадает на рынок после подтверждения; если игра отказала (не хватает денег) и вы выставили снова, берётся цена успешной попытки"
+   ],
+   "en": [
+    "Own stall: buy orders set in game (quantity + unit price) reach the market after the game confirms; if the game rejects one (not enough cash) and you retry, the successful price is saved"
+   ]
+  },
   {
    "v": "0.5.10",
    "date": "2026-12-04",
@@ -342,19 +355,6 @@
    ],
    "en": [
     "Price history is now two lines: yellow = cheapest sell, green = highest buy — see both the buy price and the sell-back at once"
-   ]
-  },
-  {
-   "v": "0.4.9",
-   "date": "2026-11-21",
-   "th": [
-    "เพิ่มหน้า \"ประวัติเวอร์ชัน\" ในเมนู ☰ ดูการเปลี่ยนแปลงย้อนหลังทุกเวอร์ชันได้"
-   ],
-   "ru": [
-    "Добавлена «История версий» в меню ☰ — можно посмотреть изменения по всем прошлым версиям"
-   ],
-   "en": [
-    "Added a \"Version history\" page in the ☰ menu — browse changes from every past version"
    ]
   }
  ]
