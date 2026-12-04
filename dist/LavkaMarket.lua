@@ -7043,6 +7043,7 @@ function LVM_loginLog(why)
 end
 function LVM_oauthFail(k, why)
     oauthState = nil; LVM_oauthT0 = nil
+    pcall(LVM_oauthDrop)
     LVM_loginLog('oauth ' .. tostring(why))
     cefEval("if(window.LVM)LVM.loginError('" .. k .. "')")
 end
@@ -7054,6 +7055,7 @@ local function oauthPollOnce()
         if ok and text then local okj; okj, d = pcall(decodeJson, text); if not okj then d = nil end end
         if type(d) == 'table' and d.connected == true and d.code then
             oauthState = nil; LVM_oauthT0 = nil
+            pcall(LVM_oauthDrop)
             cfg.main.code = d.code
             profile = { connected = true, name = d.name, avatar = d.avatar }
             saveCfg()
@@ -7088,6 +7090,7 @@ local function doOAuth()
         if ok and codeN == 200 and text then local okj; okj, d = pcall(decodeJson, text); if not okj then d = nil end end
         if type(d) == 'table' and d.url and d.state then
             oauthUrl = url; oauthState = d.state; oauthN = 0; oauthNextAt = os.clock() + 1; oauthJoinOpened = false; LVM_oauthT0 = os.clock()
+            pcall(LVM_oauthSave, url, d.state)
             LVM_openAuth(d.url)     -- PC: ลองแอป Discord ก่อนแล้วค่อยเบราว์เซอร์ ; main loop จะ poll เองหลังจากนี้
         else
             LVM_loginLog('oauth start failed http=' .. tostring(codeN))
@@ -7096,6 +7099,31 @@ local function doOAuth()
     end)
 end
 
+-- ===== ล็อกอินต่อหลังเกมถูกปิดระหว่างล็อกอิน (0.5.9) =====
+-- ล็อกอินค้างเพราะเกมถูกปิดระหว่างอยู่ในเบราว์เซอร์ (มือถือ RAM น้อย Android ปิดเกมทิ้ง) :
+-- จด state ของคำขอ OAuth ลงไฟล์ในเครื่อง ; เปิดเกมใหม่ภายใน 10 นาที = ถามผลต่อเอง (เซิร์ฟเวอร์เก็บผลไว้ 10 นาที)
+-- ไฟล์อยู่ในเครื่องเท่านั้น ลบทิ้งทันทีเมื่อได้คีย์/ล้มเหลว/ยกเลิก/หมดอายุ ; ไม่เขียน state ลง log
+LVM_OAUTH_WAIT = BASE .. '\\oauth_wait.txt'
+function LVM_oauthSave(url, st)
+    local f = io.open(LVM_OAUTH_WAIT, 'wb')
+    if f then f:write(tostring(st), '\n', tostring(url), '\n', tostring(os.time()), '\n'); f:close() end
+end
+function LVM_oauthDrop()
+    os.remove(LVM_OAUTH_WAIT)
+end
+function LVM_oauthResumeStep()
+    if LVM_oauthResumeDone then return end
+    LVM_oauthResumeDone = true
+    local f = io.open(LVM_OAUTH_WAIT, 'rb'); if not f then return end
+    local txt = f:read('*a') or ''; f:close()
+    local st, url, t = txt:match('^(%x+)\r?\n([^\r\n]+)\r?\n(%d+)')
+    t = tonumber(t)
+    if not st or not t or os.time() - t > 590 or os.time() < t or not url:match('^https?://') then LVM_oauthDrop(); return end
+    if oauthState then return end
+    oauthUrl = url; oauthState = st; oauthN = 0; oauthNextAt = os.clock() + 1; oauthJoinOpened = true
+    LVM_oauthT0 = os.clock() - (os.time() - t)   -- นับเวลารวมต่อจากรอบก่อน (หมดเวลา 10 นาทีเหมือนเดิม)
+    LVM_loginLog('oauth resume after restart')
+end
 -- ===== page -> script (cef.SendMessage('lvm|...')) =====
 function onSendPacket(id, bs)
     if id ~= 220 then return end
@@ -7145,6 +7173,7 @@ function LVM_FROMPAGE(str)
         end, code)
         return false
     elseif str == 'lvm|oauthcancel' then
+        pcall(LVM_oauthDrop)
         oauthState = nil; LVM_oauthT0 = nil           -- ผู้ใช้ย้อนกลับ/เปลี่ยนไปใช้โค้ด: เลิกคำขอเก่า ปุ่ม Discord กดใหม่ได้ทันที
         return false
     elseif str == 'lvm|oauthweb' then
@@ -7470,6 +7499,7 @@ function main()
         pcall(LVM_errTick)
         pcall(LVM_gaStep) -- 
         if wantHist and not netBusy then local v = wantHist; wantHist = nil; if panelOpen and v:match('^[%d~et]+$') then pcall(doHist, v) end end
+        pcall(LVM_oauthResumeStep)
         if oauthState and oauthNextAt and os.clock() >= oauthNextAt and not netBusy then
             oauthNextAt = os.clock() + 3      -- กันยิงซ้ำระหว่างรอผล
             pcall(oauthPollOnce)
