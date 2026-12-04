@@ -14,7 +14,7 @@
 
 script_name('LavkaMarket')
 script_author('LavkaMarket')
-script_version('0.5.9')
+script_version('0.5.10')
 
 local okEffil, effil = pcall(require, 'effil')
 local okFFI, ffi     = pcall(require, 'ffi')
@@ -138,7 +138,7 @@ end
 
 -- แจกไฟล์เดียว: ตัว release ฝังไฟล์หน้าเว็บไว้ในสคริปต์ (publish.py เติมแทนบรรทัด EMBED ข้างล่าง)
 -- เปิดครั้งแรก/เปลี่ยนรุ่น -> เขียนออกไปที่ LavkaMarket\web\ ; ตัวพัฒนา (EMBED = nil) ข้ามไป ใช้ไฟล์ที่มีอยู่
-local EMBED = { stamp = "0.5.9-c8ebc0b3", files = {
+local EMBED = { stamp = "0.5.10-c8ebc0b3", files = {
   ["app.js"] = [=[
 /* LavkaMarket CEF UI  (window.LVM)
    หน้าเว็บที่ฝังเข้า CEF ของเกม: หน้าล็อกอิน Discord + หน้าราคา
@@ -7476,7 +7476,7 @@ function main()
         else panelToggle() end
     end
     sampRegisterChatCommand('lm', lmCmd)       -- คำสั่งหลัก (สั้น ไม่ชนสคริปต์ตลาดเจ้าอื่น)
-    sampRegisterChatCommand('lavka', lmCmd)    -- alias จำง่าย (лавка)
+    -- /lavka = คำสั่งของเกม (ตั้งแผงพกพา) : ห้ามลงทะเบียนทับ (เคยเป็น alias ของ /lm จนตั้งแผงด้วยคำสั่งไม่ได้)
 
     msg('ready')
 

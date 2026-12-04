@@ -14,7 +14,7 @@
 
 script_name('LavkaMarket')
 script_author('LavkaMarket')
-script_version('0.5.9')
+script_version('0.5.10')
 
 local okEffil, effil = pcall(require, 'effil')
 local okFFI, ffi     = pcall(require, 'ffi')
@@ -3633,7 +3633,7 @@ function main()
         else panelToggle() end
     end
     sampRegisterChatCommand('lm', lmCmd)       -- คำสั่งหลัก (สั้น ไม่ชนสคริปต์ตลาดเจ้าอื่น)
-    sampRegisterChatCommand('lavka', lmCmd)    -- alias จำง่าย (лавка)
+    -- /lavka = คำสั่งของเกม (ตั้งแผงพกพา) : ห้ามลงทะเบียนทับ (เคยเป็น alias ของ /lm จนตั้งแผงด้วยคำสั่งไม่ได้)
 
     msg('ready')
 

@@ -1,14 +1,27 @@
 {
- "version": "0.5.9",
+ "version": "0.5.10",
  "files": [
   {
    "path": "LavkaMarket.lua",
-   "size": 971644,
-   "adler": 2836590114,
+   "size": 971818,
+   "adler": 1071673725,
    "url": "https://raw.githubusercontent.com/saradaken/LavkaMarket/main/dist/LavkaMarket.lua"
   }
  ],
  "notes": [
+  {
+   "v": "0.5.10",
+   "date": "2026-12-04",
+   "th": [
+    "คำสั่ง /lavka กลับเป็นคำสั่งของเกมแล้ว (ตั้งแผงพกพา) สคริปต์ไม่ดักคำสั่งนี้อีก ; เปิดหน้าต่างตลาดด้วย /lm"
+   ],
+   "ru": [
+    "Команда /lavka снова работает как команда игры (переносная лавка): скрипт её больше не перехватывает; окно рынка открывается через /lm"
+   ],
+   "en": [
+    "/lavka works as the game command again (portable stall): the script no longer intercepts it; open the market window with /lm"
+   ]
+  },
   {
    "v": "0.5.9",
    "date": "2026-12-04",
@@ -342,19 +355,6 @@
    ],
    "en": [
     "Added a \"Version history\" page in the ☰ menu — browse changes from every past version"
-   ]
-  },
-  {
-   "v": "0.4.8",
-   "date": "2026-11-20",
-   "th": [
-    "หน้าต่างอัปเดตโชว์เฉพาะการเปลี่ยนแปลงที่ใหม่กว่าเวอร์ชันที่ใช้อยู่ ไม่ยาวเกินไป"
-   ],
-   "ru": [
-    "Окно обновления показывает только изменения новее вашей версии — больше не длинный список"
-   ],
-   "en": [
-    "The update window now shows only changes newer than your version — no more long list"
    ]
   }
  ]
