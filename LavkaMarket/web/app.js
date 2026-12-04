@@ -602,9 +602,15 @@
   }
 
   var T_NOTICE = { left: 'notice_left', banned: 'notice_banned' };
+  function loginStepLoad() {   // '1:<เวลา>' = อยู่ขั้นใส่โค้ด ; ค่าเก่า '1' (ไม่มีเวลา) หรือเกิน 600 วิ = กลับขั้น 0
+    try {
+      var m = String(localStorage.getItem('lvmLoginStep') || '').match(/^1:(\d+)$/);
+      return m && Date.now() / 1000 - (+m[1]) < 600 ? 1 : 0;
+    } catch (e) { return 0; }
+  }
   function renderLogin(root) {
     root.className = '';
-    if (S.loginStep == null) { try { S.loginStep = parseInt(localStorage.getItem('lvmLoginStep'), 10) || 0; } catch (e) { S.loginStep = 0; } }
+    if (S.loginStep == null) S.loginStep = loginStepLoad();   // ขั้นใส่โค้ดจำไว้แค่ 10 นาที (กันเกมรีโหลดระหว่างไปขอโค้ด) ; เกินนั้นเริ่มที่ปุ่ม Discord
     var step = S.loginStep || 0, inner;
     if (step === 0) {
       inner = LOCK_SVG +
@@ -646,7 +652,7 @@
       };
       var nt = S.profile && S.profile.notice, ne = document.getElementById('lvmErr');
       if (nt && ne && T_NOTICE[nt]) ne.textContent = tr(T_NOTICE[nt]);   // เหตุผลที่ถูกเด้งออก (ออกจากเซิร์ฟ / ถูกระงับ)
-      root.querySelector('#lvmHaveKey').onclick = function () { send('lvm|oauthcancel'); S.oauthBusy = false; S.loginStep = 1; try { localStorage.setItem('lvmLoginStep', '1'); } catch (e) {} renderLogin(root); };
+      root.querySelector('#lvmHaveKey').onclick = function () { send('lvm|oauthcancel'); S.oauthBusy = false; S.loginStep = 1; try { localStorage.setItem('lvmLoginStep', '1:' + Math.floor(Date.now() / 1000)); } catch (e) {} renderLogin(root); };
     } else {
       root.querySelector('#lvmGo').onclick = function () {
         var v = (root.querySelector('#lvmCode').value || '').trim(); if (!v) return;
