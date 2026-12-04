@@ -138,7 +138,7 @@ end
 
 -- แจกไฟล์เดียว: ตัว release ฝังไฟล์หน้าเว็บไว้ในสคริปต์ (publish.py เติมแทนบรรทัด EMBED ข้างล่าง)
 -- เปิดครั้งแรก/เปลี่ยนรุ่น -> เขียนออกไปที่ LavkaMarket\web\ ; ตัวพัฒนา (EMBED = nil) ข้ามไป ใช้ไฟล์ที่มีอยู่
-local EMBED = { stamp = "0.5.9-9927f9bc", files = {
+local EMBED = { stamp = "0.5.9-74177bf8", files = {
   ["app.js"] = [=[
 /* LavkaMarket CEF UI  (window.LVM)
    หน้าเว็บที่ฝังเข้า CEF ของเกม: หน้าล็อกอิน Discord + หน้าราคา
@@ -884,7 +884,7 @@ local EMBED = { stamp = "0.5.9-9927f9bc", files = {
       if (ib) {
         if (ib.getAttribute('data-ib') === 'url') { rtAsk(ib.getAttribute('data-u')); return; }
         var ik = ib.getAttribute('data-ib'), ls0 = document.querySelector('#lvmUw .lvmIbList'), top0 = ls0 ? ls0.scrollTop : 0;
-        if (ik === 'sel') { S.inboxSel = ib.getAttribute('data-id'); if (!/^v/.test(S.inboxSel)) { notifMark([S.inboxSel]); paintBell(); } }
+        if (ik === 'sel') { S.inboxSel = ib.getAttribute('data-id'); if (!/^v/.test(S.inboxSel) || S.inboxSel === 'v' + curClogV()) { notifMark([S.inboxSel]); paintBell(); } }
         else if (ik === 'tab') { S.inboxTab = ib.getAttribute('data-t') === 'u' ? 'u' : 'a'; S.inboxSel = ''; if (S.inboxTab === 'u' && !(S.changelog && S.changelog.length)) send('lvm|cfgcheck'); }
         else if (ik === 'read') notifReadAll();
         else if (ik === 'upd') { var ni0 = newerInfo(); if (ni0) { notifMark(['u' + ni0.v]); paintBell(); S.inboxOpen = false; if (ni0.man) send('lvm|opendl'); else { S.upd = { s: 'check' }; send('lvm|update'); } } }
@@ -2133,6 +2133,7 @@ local EMBED = { stamp = "0.5.9-9927f9bc", files = {
     if (INBOX_CLOG && OUTSIDE_CLOSE && S.devupd && S.devupd.at) out.push({ id: 'd' + S.devupd.at, kind: 'update', dv: true, title: tr('dev_upd_t'), text: tr('dev_upd_b'), at: S.devupd.at, un: !rd['d' + S.devupd.at] });   // รุ่น dev: สคริปต์เพิ่งอัปเดตตัวเอง (ดึงจากช่อง dev)
     out.push({ id: WEL_ID, kind: 'welcome', title: tr('wel_t'), text: tr('wel_b'), at: 0, un: !rd[WEL_ID], pin: true });   // ข้อความต้อนรับ: ทุกคนเห็น ปักไว้บนสุด ; เปลี่ยนเลข id เมื่อแก้ข้อความ = ทุกคนเห็นเป็นยังไม่อ่านอีกครั้ง
     if (ni) out.push({ id: 'u' + ni.v, kind: 'update', title: tr('bell_upd') + 'v' + ni.v, text: tr('bell_upd_h'), at: 0, un: !rd['u' + ni.v], upd: ni });
+    if (INBOX_CLOG && OUTSIDE_CLOSE) { var cv = curClogV(); if (cv) out.push({ id: 'v' + cv, kind: 'update', clog: true, title: 'v' + cv, text: '', at: 0, un: !rd['v' + cv] }); }   // 0.5.9: การ์ดเวอร์ชันที่เพิ่งติดตั้ง = ยังไม่อ่าน 1 ครั้ง (นับในกระดิ่ง/แท็บอัปเดต ; การ์ดจริงมาจาก clogItems)
     var ns = S.notices || [];
     for (var i = 0; i < ns.length; i++) {
       var n = ns[i], k = NK_ICO[n.kind] ? n.kind : 'info';
@@ -2160,12 +2161,17 @@ local EMBED = { stamp = "0.5.9-9927f9bc", files = {
   // ===== รุ่น dev (INBOX_CLOG): กล่องการแจ้งเตือนมี 2 แท็บ "ประกาศ | อัปเดต" ; แท็บอัปเดตเป็นแชทไล่ตามเวอร์ชัน (จากประวัติเวอร์ชันของเซิร์ฟเวอร์) =====
   function vParts(v) { var a = String(v || '0').split(/[.\-]/), o = [], i; for (i = 0; i < 3; i++) o.push(parseInt(a[i], 10) || 0); return o; }
   function vNewer(a, b) { var x = vParts(a), y = vParts(b); for (var i = 0; i < 3; i++) { if (x[i] !== y[i]) return x[i] > y[i]; } return false; }
+  function curClogV() {   // เวอร์ชันที่ติดตั้งอยู่ ถ้ามีการ์ดใน changelog
+    var cv = (S.profile && S.profile.ver) || '', cn = S.changelog || [];
+    for (var i = 0; i < cn.length; i++) if (cn[i].v === cv) return cv;
+    return '';
+  }
   function clogItems() {   // การ์ดต่อเวอร์ชัน เรียงใหม่สุดก่อน ; nw = ใหม่กว่าที่ติดตั้งอยู่
     var cn = (S.changelog || []).slice(), cur = (S.profile && S.profile.ver) || '0', out = [], i;
     cn.sort(function (a, b) { return vNewer(a.v, b.v) ? -1 : vNewer(b.v, a.v) ? 1 : 0; });
     for (i = 0; i < cn.length; i++) {
       var c = cn[i], L = c[S.lang] || c.en || c.th || [], t = Date.parse(c.date || '');
-      out.push({ id: 'v' + c.v, kind: 'update', title: 'v' + c.v, text: L[0] || '', at: isNaN(t) ? 0 : t / 1000, date: c.date || '', un: false, clog: true, nw: vNewer(c.v, cur), notes: L });
+      out.push({ id: 'v' + c.v, kind: 'update', title: 'v' + c.v, text: L[0] || '', at: isNaN(t) ? 0 : t / 1000, date: c.date || '', un: c.v === cur && !notifRead()['v' + c.v], clog: true, nw: vNewer(c.v, cur), notes: L });
     }
     return out;
   }
