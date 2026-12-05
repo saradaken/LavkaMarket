@@ -14,7 +14,7 @@
 
 script_name('LavkaMarket')
 script_author('LavkaMarket')
-script_version('0.5.11')
+script_version('0.5.12')
 
 local okEffil, effil = pcall(require, 'effil')
 local okFFI, ffi     = pcall(require, 'ffi')
@@ -38,7 +38,7 @@ do
     end
 end
 
-local DISCORD_INVITE = 'https://discord.gg/NUEMsrCT'    -- ลิงก์เชิญเซิร์ฟ LavkaMarket (ถาวร) - แก้ตรงนี้
+local DISCORD_INVITE = 'https://arz.lavkamarket.shop/discord'    -- ลิงก์ถาวรของเรา: เซิร์ฟเวอร์ส่งต่อไปลิงก์เชิญจริง (เปลี่ยนที่ server/discord_invite.json ไม่ต้องปล่อยสคริปต์ใหม่)
 -- url เซิร์ฟเวอร์กองกลาง: ใส่ตรงนี้ทีเดียว คนที่รับสคริปต์ไปจะต่อได้เลยไม่ต้องพิมพ์ /lm url
 -- เช่น quick tunnel = 'https://xxxx.trycloudflare.com' (เปลี่ยนทุกครั้ง)  หรือโดเมนตัวเอง = 'https://api.yourdomain.xyz' (คงที่)
 local DEFAULT_URL = 'https://arz.lavkamarket.shop'
@@ -138,7 +138,7 @@ end
 
 -- แจกไฟล์เดียว: ตัว release ฝังไฟล์หน้าเว็บไว้ในสคริปต์ (publish.py เติมแทนบรรทัด EMBED ข้างล่าง)
 -- เปิดครั้งแรก/เปลี่ยนรุ่น -> เขียนออกไปที่ LavkaMarket\web\ ; ตัวพัฒนา (EMBED = nil) ข้ามไป ใช้ไฟล์ที่มีอยู่
-local EMBED = { stamp = "0.5.11-c8ebc0b3", files = {
+local EMBED = { stamp = "0.5.12-c8ebc0b3", files = {
   ["app.js"] = [=[
 /* LavkaMarket CEF UI  (window.LVM)
    หน้าเว็บที่ฝังเข้า CEF ของเกม: หน้าล็อกอิน Discord + หน้าราคา
@@ -6827,6 +6827,8 @@ local function doConfig()
             end
             local js = text
             if js ~= cfgJs then cfgJs = js; if panelOpen then pushCfg() end end
+        elseif codeN ~= 403 then
+            lastCfg = os.clock() - 1800 + 90   -- ดึงไม่สำเร็จ (เน็ตสะดุด/เซิร์ฟเวอร์รีสตาร์ท) -> ลองใหม่ใน ~90 วิ แทนรอ 30 นาที (ประกาศในกระดิ่งไม่หายไปครึ่งชั่วโมง) ; 403 = คีย์ใช้ไม่ได้ รอรอบปกติ
         end
     end)
 end

@@ -1,14 +1,30 @@
 {
- "version": "0.5.11",
+ "version": "0.5.12",
  "files": [
   {
    "path": "LavkaMarket.lua",
-   "size": 972379,
-   "adler": 1442688725,
+   "size": 973025,
+   "adler": 2844542360,
    "url": "https://raw.githubusercontent.com/saradaken/LavkaMarket/main/dist/LavkaMarket.lua"
   }
  ],
  "notes": [
+  {
+   "v": "0.5.12",
+   "date": "2026-12-05",
+   "th": [
+    "ประกาศในกระดิ่ง: ถ้าดึงไม่สำเร็จตอนเปิดเกม (เน็ตสะดุด/เซิร์ฟเวอร์รีสตาร์ท) จะลองใหม่ในไม่กี่นาที ไม่ต้องรอครึ่งชั่วโมง",
+    "ปุ่ม Discord ในสคริปต์ใช้ลิงก์เชิญถาวร (เปลี่ยนลิงก์ได้จากเซิร์ฟเวอร์ ไม่หมดอายุอีก)"
+   ],
+   "ru": [
+    "Уведомления в колокольчике: если загрузка не удалась при входе (сбой сети/перезапуск сервера), повтор через пару минут, а не через полчаса",
+    "Кнопка Discord в скрипте ведёт на постоянную ссылку-приглашение (меняется на сервере, больше не истекает)"
+   ],
+   "en": [
+    "Bell notifications: if loading fails at startup (network hiccup/server restart), it retries within minutes instead of waiting half an hour",
+    "The Discord button in the script uses a permanent invite link (changed server-side, no longer expires)"
+   ]
+  },
   {
    "v": "0.5.11",
    "date": "2026-12-04",
@@ -342,19 +358,6 @@
    ],
    "en": [
     "The green buy line now subtracts the 2% fee — the real amount you get when selling back"
-   ]
-  },
-  {
-   "v": "0.5.0",
-   "date": "2026-11-21",
-   "th": [
-    "กราฟประวัติราคาเป็นสองเส้น: เหลือง = ขายถูกสุด, เขียว = รับซื้อสูงสุด ในกราฟเดียว เห็นทั้งราคาซื้อและขายคืนพร้อมกัน"
-   ],
-   "ru": [
-    "График цены теперь в две линии: жёлтая — мин. продажа, зелёная — макс. скупка; видно и цену покупки, и выкуп сразу"
-   ],
-   "en": [
-    "Price history is now two lines: yellow = cheapest sell, green = highest buy — see both the buy price and the sell-back at once"
    ]
   }
  ]
